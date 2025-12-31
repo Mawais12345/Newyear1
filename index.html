@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy New Year Bhalooooo ?</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+body{
+  background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+  color:#fff;
+  text-align:center;
+  overflow-x:hidden;
+}
+section{
+  min-height:100vh;
+  display:none;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+.active{display:flex}
+button{
+  padding:12px 28px;
+  border:none;
+  border-radius:30px;
+  background:#ff4d6d;
+  color:#fff;
+  font-size:18px;
+  cursor:pointer;
+  margin-top:20px;
+}
+button:hover{transform:scale(1.05)}
+.countdown{
+  font-size:28px;
+  margin:20px 0;
+}
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:15px;
+  max-width:900px;
+}
+.gallery img{
+  width:100%;
+  border-radius:15px;
+}
+.fireworks{
+  font-size:40px;
+  animation:pulse 1.5s infinite;
+}
+@keyframes pulse{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.1)}
+  100%{transform:scale(1)}
+}
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:20px;
+  color:#ff4d6d;
+  animation:float 6s linear infinite;
+}
+@keyframes float{
+  from{transform:translateY(0);opacity:1}
+  to{transform:translateY(-110vh);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" src="ehsaas.mp3"></audio>
+
+<!-- COUNTDOWN -->
+<section id="countdown" class="active">
+  <h1>Open when it¡¯s New Year ?</h1>
+  <h2>Bhalooooo ??</h2>
+  <div class="countdown" id="timer"></div>
+  <button id="unlockBtn" disabled>Waiting for New Year¡­</button>
+</section>
+
+<!-- SURPRISE -->
+<section id="surprise">
+  <h1>Hi my Bhalooooo ??</h1>
+  <p>I made something special for you¡­</p>
+  <h2>Do you want to see it?</h2>
+  <button onclick="go('newyear')">YES ?</button>
+  <button id="noBtn">NO ?</button>
+</section>
+
+<!-- NEW YEAR -->
+<section id="newyear">
+  <div class="fireworks">???</div>
+  <h1>Happy New Year</h1>
+  <h2>My Bhalooooo ??</h2>
+  <button onclick="go('gallery')">Next ?</button>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <h1>Best Moments ?</h1>
+  <div class="gallery">
+    <img src="photo1.jpg">
+    <img src="photo2.jpg">
+    <img src="photo3.jpg">
+    <img src="photo4.jpg">
+    <img src="photo5.jpg">
+    <img src="photo6.jpg">
+    <img src="photo7.jpg">
+    <img src="photo8.jpg">
+  </div>
+  <button onclick="go('message')">Next ?</button>
+</section>
+
+<!-- MESSAGE -->
+<section id="message">
+  <h1>For You ?</h1>
+  <p style="max-width:720px;font-size:18px;line-height:1.6">
+    My Dearest <b>Bhalooooo</b>,<br><br>
+    As 2026 begins, I just want you to know how grateful my heart is for you.
+    Every smile, every call, every little moment with you made my life brighter.<br><br>
+    From <b>Awais</b> to <b>Bhalooooo</b>, this New Year is a promise ¡ª
+    a promise of love, care, warmth, and countless memories together.<br><br>
+    Happy New Year, my love. You are my forever. ??
+  </p>
+</section>
+
+<script>
+const sections = document.querySelectorAll("section");
+function go(id){
+  sections.forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  document.getElementById("music").play();
+}
+
+// TARGET: 1 JAN 2026 12:00 AM
+const target = new Date("2026-01-01T00:00:00");
+const timer = document.getElementById("timer");
+const btn = document.getElementById("unlockBtn");
+
+function updateTimer(){
+  const now = new Date();
+  const diff = target - now;
+
+  if(diff <= 0){
+    timer.innerHTML = "? Happy New Year 2026 ?";
+    btn.innerHTML = "OPEN ?";
+    btn.disabled = false;
+    btn.onclick = ()=>go('surprise');
+    return;
+  }
+
+  const d = Math.floor(diff/86400000);
+  const h = Math.floor(diff/3600000)%24;
+  const m = Math.floor(diff/60000)%60;
+  const s = Math.floor(diff/1000)%60;
+
+  timer.innerHTML = `${d}d ${h}h ${m}m ${s}s`;
+}
+
+updateTimer();
+setInterval(updateTimer,1000);
+
+// NO BUTTON MOVE
+const noBtn = document.getElementById("noBtn");
+noBtn.onmouseover = ()=>{
+  noBtn.style.position="absolute";
+  noBtn.style.left = Math.random()*80+"%";
+  noBtn.style.top = Math.random()*80+"%";
+};
+
+// HEARTS
+setInterval(()=>{
+  const heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="?";
+  heart.style.left=Math.random()*100+"%";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+},300);
+</script>
+
+</body>
+</html>
